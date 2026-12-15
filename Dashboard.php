@@ -194,6 +194,24 @@ if (!function_exists('dash_settings_menu')) {
 
 add_action('header', 'dash_reorder_tab');
 
+add_action('footer', 'dash_inject_simplepress_theme');
+if (!function_exists('dash_inject_simplepress_theme')) {
+	function dash_inject_simplepress_theme() {
+		if (!dash_simplepress_active()) return;
+		$isSpDash = (
+			isset($_GET['id']) &&
+			$_GET['id'] === 'simplepress' &&
+			(!isset($_GET['sub']) || $_GET['sub'] === '' || $_GET['sub'] === 'dashboard')
+		);
+		if (!$isSpDash) return;
+
+		$themeUrl = dash_get_active_theme_url();
+		if ($themeUrl !== '') {
+			echo '<link rel="stylesheet" href="' . htmlspecialchars($themeUrl) . '"/>' . "\n";
+		}
+	}
+}
+
 add_action('successful-login-end', 'dash_login_redirect');
 
 if (isset($_POST['dash_save_layout']) && isset($_POST['layout'])) {

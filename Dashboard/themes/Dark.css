@@ -46,22 +46,68 @@
 	--dash-sov-3-icon-bg: rgba(74, 222, 128, 0.16);
 }
 
-/* ── Optional Card Surface Overrides ───────────────────── */
-.main-dash .grid-stack-item-content {
+/* ── Card Surface & Table Overrides (Dashboard & SimplePress) ─ */
+.main-dash,
+#sp-dash-grid {
+	--wp-card-bg: #181c22;
+	--wp-border: #2d3440;
+	--wp-text: #e2e8f0;
+}
+
+.main-dash .grid-stack-item-content,
+#sp-dash-grid .grid-stack-item-content {
 	background: #181c22 !important;
 	border-color: #2d3440 !important;
 	color: #e2e8f0 !important;
 }
+
+div.maincontent header div.pure-g div.pure-u-12-24 h3{
+	color: #181c22 !important;
+}
+
 .main-dash .grid-stack-item-content h3,
-.main-dash .grid-stack-item-content h4 {
+.main-dash .grid-stack-item-content h4,
+#sp-dash-grid .grid-stack-item-content h3,
+#sp-dash-grid .grid-stack-item-content h4,
+#maincontent #sp-dash-grid .sp-dash-widget-title,
+#sp-dash-grid .grid-stack-item-content .sp-dash-widget-title {
 	color: #cbd5e1 !important;
 }
-.main-dash .grid-stack-item-content table td,
-.main-dash .grid-stack-item-content table th {
+
+#maincontent .grid-stack-item-content table,
+#maincontent .grid-stack-item-content .gscc-dash-table,
+#maincontent .grid-stack-item-content .dond-table,
+#maincontent .grid-stack-item-content .gal-table,
+#maincontent .grid-stack-item-content .nm-table,
+#maincontent .grid-stack-item-content .dash-rp-table,
+#maincontent .grid-stack-item-content .sb-table,
+#maincontent .grid-stack-item-content .vcp-table {
+	background: #181c22 !important;
+	background-color: #181c22 !important;
 	border-color: #2a313d !important;
 	color: #cbd5e1 !important;
 }
-.main-dash .grid-stack-item-content a:not([class*="btn"]):not(.tld-link) {
+
+#maincontent .grid-stack-item-content table thead,
+#maincontent .grid-stack-item-content table th {
+	background: #1f252e !important;
+	border-color: #2a313d !important;
+	color: #e2e8f0 !important;
+}
+
+#maincontent .grid-stack-item-content table tbody tr,
+#maincontent .grid-stack-item-content table td {
+	background: transparent !important;
+	border-color: #2a313d !important;
+	color: #cbd5e1 !important;
+}
+
+#maincontent .grid-stack-item-content table tbody tr:hover {
+	background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.main-dash .grid-stack-item-content a:not([class*="btn"]):not(.tld-link),
+#sp-dash-grid .grid-stack-item-content a:not([class*="btn"]):not(.tld-link) {
 	color: #93c5fd !important;
 }
 
